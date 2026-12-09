@@ -1,33 +1,39 @@
-#!/usr/bin/env python3
-"""One Line, One Whole Story.
+"""A single sentence that carries a whole lifetime.
 
-Writes exactly one line — a complete tiny story — to /output/entry.txt.
-Deterministic, stdlib-only. No input, no network, no randomness.
-
-The line: a father plants a mango tree at his daughter's birth, tends it
-for a lifetime, and cuts it down on her wedding morning — not to destroy
-it, but to build his grandchild a cradle from its wood. One sentence,
-one lifetime, one turn: the cutting is the keeping.
+The program checks the sentence first, then leaves exactly one line of
+it inside /output/entry.txt. Nothing here needs the network, user input,
+or chance — the result is the same on every run.
 """
 
-import os
+from pathlib import Path
 
-# The cut is the keeping: one sentence holds a whole lifetime.
-LINE = (
-    "Darma planted the mango tree the day his daughter was born, "
-    "watered it through droughts, and cut it down the morning she "
-    "married \u2014 to build his grandchild a cradle from its wood."
+STORY_LINE = (
+    "Darma planted the mango tree the day his daughter was born, watered it "
+    "through droughts, and cut it down the morning she married — to build "
+    "his grandchild a cradle from its wood."
 )
 
+LOWEST_ALLOWED_LENGTH = 1
+HIGHEST_ALLOWED_LENGTH = 240
 
-def main():
-    assert 1 <= len(LINE) <= 240, "line out of gate"
-    assert LINE.count("\n") == 0, "must be a single line"
-    assert LINE.strip() == LINE, "no leading/trailing whitespace"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
+
+def check_story_line(line: str) -> None:
+    """Make sure the story is one clean line of sensible length."""
+    assert LOWEST_ALLOWED_LENGTH <= len(line) <= HIGHEST_ALLOWED_LENGTH, (
+        f"story is {len(line)} characters long, but it must be between "
+        f"{LOWEST_ALLOWED_LENGTH} and {HIGHEST_ALLOWED_LENGTH}"
+    )
+    assert "\n" not in line, "story must stay on a single line"
+    assert line == line.strip(), "story must not start or end with a space"
+
+
+def write_story() -> None:
+    """Validate the line, then save it as the only line of the entry."""
+    check_story_line(STORY_LINE)
+    output_folder = Path("/output")
+    output_folder.mkdir(parents=True, exist_ok=True)
+    output_folder.joinpath("entry.txt").write_text(STORY_LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    write_story()
