@@ -12,6 +12,7 @@ one lifetime, one turn: the cutting is the keeping.
 
 import os
 
+# The cut is the keeping: one sentence holds a whole lifetime.
 LINE = (
     "Darma planted the mango tree the day his daughter was born, "
     "watered it through droughts, and cut it down the morning she "
